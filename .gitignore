@@ -1,0 +1,12 @@
+# Artefactos de release: se suben a GitHub Releases, no a git.
+dist/
+*.pkg
+*.zip
+
+# Datos del juego: nunca versionar.
+kofj/
+Data/
+*.bin
+*.iso
+*.rar
+*.7z
