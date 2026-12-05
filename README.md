@@ -12,7 +12,7 @@ código y el build están en el repo canónico
 ## Requisitos
 
 - PS3 con CFW/HEN y un instalador de PKG (Package Manager / multiMAN).
-- Una copia legal del juego en PC (`Data/` completo + `datos/imagen.kofimg`).
+- Una copia legal del juego en PC (basta la carpeta `Data/`).
 - **No se incluyen datos del juego**: los aporta cada usuario.
 
 ## Instalación rápida
@@ -28,23 +28,39 @@ código y el build están en el repo canónico
    El PKG ya trae `USRDIR/kofj/imagen.kofimg`; no copies esa imagen.
 4. Iniciá el juego desde el XMB.
 
-Para USB, usá el helper `kof02um-ps3-data-helper.zip`
-(`imagen.kofimg` + `preparar_datos.sh`) y armá `kofj/` con tu `Data/`.
+### Windows (recomendado)
 
-Detalle completo: [`INSTALL.md`](INSTALL.md).
+Descargá `kof02um-ps3-data-helper.zip`, descomprimilo y ejecutá
+`windows\preparar_datos.bat`. El builder arma `kofj\` con `imagen.kofimg` +
+tu `Data\`; después subís esa carpeta por FTP a la ruta del PKG instalado.
+
+Guía paso a paso: [`INSTALL.md`](INSTALL.md) y
+[`windows/LEEME-WINDOWS.md`](windows/LEEME-WINDOWS.md).
 
 ## Release actual
 
-- Tag del repo principal: `ps3-release-2026-12-05-r2`.
-- Asset principal: `kof02um-ps3-release.zip` (53 MB; los dos PKG con icono,
+- Tag del repo principal: `ps3-release-2026-12-05-r4`.
+- Asset principal: `kof02um-ps3-release.zip` (54 MB; los dos PKG con icono,
   wallpaper e `imagen.kofimg` dentro + README + SHA256SUMS).
-- Helper: `kof02um-ps3-data-helper.zip` (897 KB; `imagen.kofimg` +
-  `preparar_datos.sh` + `LEEME.md` + SHA256SUMS), para USB.
+- Helper: `kof02um-ps3-data-helper.zip` (909 KB; `imagen.kofimg`, builder de
+  Linux/macOS, builder de Windows y LEEME + SHA256SUMS).
 - SHA256:
   ```text
-  44a5aaabc1ddbaea95b51586696f9af91c9026905f5b32d121ccc6275f505b8b  kof02um-ps3-release.zip
-  e6fef468b05515384a5d25f44b653a9b2c33a3da5d0e239b133f34aa548bc7f4  kof02um-ps3-data-helper.zip  ```
+  2e453e61f78b0cc9a1bee5940ddaff0a67f18732463937e0eb29053cc82d4bf5  kof02um-ps3-release.zip
+  fd58b9504bc74740b227f30be2d2894da70656cbd3f2c54ebc2ef1339638a3b7  kof02um-ps3-data-helper.zip
+  ```
 - Notas: [`RELEASE_NOTES.md`](RELEASE_NOTES.md).
+
+### Cambios de r4
+
+- **Audio para las dos copias de Steam**: XACT (2015) y `voice.dat` + OGG
+  (moderna). Se elige automáticamente; no se borra el soporte viejo.
+- **Arregla el cierre instantáneo al subir `kofj/` por FTP**: ya no hace falta
+  `copiado.ok`.
+- Si falta `imagen.kofimg`, el log dice exactamente qué carpeta tiene imagen y
+  cuál tiene `Data/`.
+- El launcher busca los datos también en el otro TITLE_ID (720p/1080p).
+- Builder de Windows incluido en el helper.
 
 ## Por qué no hay un PKG único con datos
 
@@ -84,6 +100,6 @@ tools/publicar_release.sh ../kof02um_decomp ps3-release-YYYY-MM-DD
 ```
 
 El script busca el ZIP principal en `build/ps3_release/`, arma el helper
-(`imagen.kofimg` + `preparar_datos.sh` + `LEEME.md`), calcula los SHA256 y, si
-hay `gh` autenticado, crea el release y sube los dos assets. Si no hay `gh`,
-imprime los comandos para hacerlo a mano. **Nunca** subas `kofj/` ni `Data/`.
+(`imagen.kofimg` + builders + LEEME), calcula los SHA256 y, si hay `gh`
+autenticado, crea el release y sube los dos assets. Si no hay `gh`, imprime los
+comandos para hacerlo a mano. **Nunca** subas `kofj/` ni `Data/`.

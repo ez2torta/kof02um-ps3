@@ -73,6 +73,8 @@ fi
 
 mkdir -p "$DEST"
 cp -f "$IMG" "$DEST/imagen.kofimg"
+# Compatibilidad con PKG r1/r2: su modo HDD exigia este marcador.
+touch "$DEST/copiado.ok"
 rm -rf "$DEST/Data"
 if ! cp -al "$DATA" "$DEST/Data" 2>/dev/null; then
     cp -a "$DATA" "$DEST/Data"
