@@ -19,7 +19,7 @@ Este helper trae:
    - 720p: `/dev_hdd0/game/KOF0J0720/USRDIR/kofj/`
    - 1080p: `/dev_hdd0/game/KOF0J2108/USRDIR/kofj/`
 
-   El PKG r4 ya trae `imagen.kofimg` en esa carpeta, pero el builder te deja
+   El PKG r5 ya trae `imagen.kofimg` en esa carpeta, pero el builder te deja
    un `kofj` completo para USB o para reemplazar todo.
 
 Detalle completo: `windows\LEEME-WINDOWS.md`.
@@ -41,7 +41,7 @@ kofj/
   Data/...
 ```
 
-`copiado.ok` es un archivo vacío de compatibilidad con los PKG r1/r2; en r4 no
+`copiado.ok` es un archivo vacío de compatibilidad con los PKG r1/r2; en r5 no
 molesta.
 
 Copiá `kofj/` a la raíz de un USB FAT32, o a:
@@ -49,7 +49,7 @@ Copiá `kofj/` a la raíz de un USB FAT32, o a:
 - 720p: `/dev_hdd0/game/KOF0J0720/USRDIR/kofj/`
 - 1080p: `/dev_hdd0/game/KOF0J2108/USRDIR/kofj/`
 
-Para HDD, el PKG r4 ya incluye `USRDIR/kofj/imagen.kofimg`; alcanza con copiar
+Para HDD, el PKG r5 ya incluye `USRDIR/kofj/imagen.kofimg`; alcanza con copiar
 `Data/` dentro de `kofj/`. Este helper es para USB o para armar `kofj/` aparte.
 
 No se distribuyen datos del juego: usá tu copia legal.

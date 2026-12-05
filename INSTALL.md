@@ -8,8 +8,8 @@ moderna de Steam (con rollback e idiomas).
 
 | Archivo | Título | TITLE_ID |
 |---|---|---|
-| `kof_prueba_720_jugable.pkg` | KOF02UM jugable 720p | `KOF0J0720` |
-| `kof_prueba_1080_jugable.pkg` | KOF02UM jugable 1080p | `KOF0J2108` |
+| `kof_prueba_720_jugable.pkg` | KOF2002UM PS3 release (r5) | `KOF0J0720` |
+| `kof_prueba_1080_jugable.pkg` | KOF2002UM PS3 release (r5) | `KOF0J2108` |
 
 Instalá **uno** desde el XMB (`Install Package Files`). No hace falta instalar
 los dos.
@@ -40,7 +40,7 @@ No copies `imagen.kofimg` si ya está: el PKG la trae.
 
 ### Audio: copia vieja y copia moderna
 
-El port r4 soporta las dos:
+El port r5 soporta las dos:
 
 - Copia 2015: `Data/game/se_wavebank.xwb`, `bgm_wavebank.xwb`,
   `se_soundbank.xsb`, `bgm_soundbank.xsb`.
@@ -48,7 +48,8 @@ El port r4 soporta las dos:
   `Data/BGM/UM48000Hz/*.ogg` + `Data/BGM/48000Hz/*.ogg`.
 
 Si existen los `.xwb/.xsb`, usa XACT; si no, detecta `voice.dat` + OGG. No hay
-que borrar nada.
+que borrar nada. En r5 el OGG se decodifica en un hilo de baja prioridad y
+`BGMxx` + `BGMxxLOOP` se reproducen como intro + bucle.
 
 ## 3. Windows + FTP (lo más común)
 
@@ -114,7 +115,7 @@ Revisá por FTP:
   viejos ni `Data/game/voice.dat` + `Data/BGM/*.ogg`.
 - `copia incompleta y no hay USB con la carpeta kofj` → estás con un PKG
   r1/r2 y falta `copiado.ok`. Creá un archivo vacío `copiado.ok` dentro de
-  `kofj/`, o instalá el PKG r4.
+  `kofj/`, o instalá el PKG r5.
 - Si hay un USB conectado con un `kofj/` viejo, el port lo usa antes que el
   disco interno. Desconectá el USB o actualizá esa carpeta.
 

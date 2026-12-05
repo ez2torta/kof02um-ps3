@@ -1,6 +1,7 @@
-# KOF 2002 UM — PS3 release (2026-12-05, r4)
+# KOF 2002 UM — PS3 release (2026-12-05, r5)
 
-Tag: `ps3-release-2026-12-05-r4`
+Tag: `ps3-release-2026-12-05-r5`
+Nombre en el XMB: **KOF2002UM PS3 release (r5)**
 Repo de distribución: `ez2torta/kof02um-ps3`
 
 ## Assets
@@ -21,33 +22,37 @@ Repo de distribución: `ez2torta/kof02um-ps3`
 SHA256:
 
 ```text
-2e453e61f78b0cc9a1bee5940ddaff0a67f18732463937e0eb29053cc82d4bf5  kof02um-ps3-release.zip
-fd58b9504bc74740b227f30be2d2894da70656cbd3f2c54ebc2ef1339638a3b7  kof02um-ps3-data-helper.zip
+daf382bd463a86ea015a952d3875fe6cc9ea3ea2490e29ea28cc76d8b5e02045  kof02um-ps3-release.zip
+11dcb6bd1aadd2e2f824643278ee3186d84b06f2110acd903174a3f8fb77e79d  kof02um-ps3-data-helper.zip
 ```
 
 ## Novedades de esta revisión
 
-- **Audio compatible con las dos copias de Steam.**
-  - Copia 2015: usa los `.xwb/.xsb` XACT de siempre.
-  - Copia moderna: si no hay XACT, usa `Data/game/voice.dat` (2687 WAV, uno
-    por cue) y `Data/BGM/UM48000Hz/*.ogg` + `Data/BGM/48000Hz/*.ogg`.
-  - No se borra ni se reemplaza el soporte viejo: se elige solo uno.
-- **Arregla el cierre instantáneo al subir `kofj/` por FTP.** Las jugables
-  r1/r2 se compilaron con `KOF_HDD=1` y exigían `copiado.ok`, un marcador que
-  solo se creaba al copiar desde USB. Al subir por FTP el juego salía con
-  `copia incompleta`. En r4 una carpeta del disco con `Data/` se usa directo.
-- `buscar_raiz()` exige `imagen.kofimg` **y** `Data/` en la misma carpeta.
-- Si no encuentra datos, deja en `/dev_hdd0/tmp/kof_resultado.txt` qué rutas
-  tienen imagen y cuáles tienen `Data`.
-- Busca los datos también en el otro TITLE_ID (720p/1080p).
-- Builder de Windows incluido en el helper.
+- **Menús, selección y winquotes sin tirones de audio.** La decodificación de
+  BGM OGG pasó a un hilo propio con prioridad 1100 (el juego usa 1000). La
+  carga de efectos quedó en 1050. La mezcla sigue en 400. El hilo del juego ya
+  no espera a que se decodifique una pista.
+- **BGM con loop correcto.** `BGMxx` + `BGMxxLOOP` se reproducen como intro +
+  bucle; si el juego pide `BGMxxLOOP` directamente, se loopea ese archivo.
+- **Nombre nuevo en el XMB:** `KOF2002UM PS3 release (r5)`.
+- Audio compatible con las dos copias de Steam:
+  - Copia 2015: `.xwb/.xsb` XACT, como siempre.
+  - Copia moderna: `Data/game/voice.dat` + `Data/BGM/UM48000Hz/*.ogg` y
+    `Data/BGM/48000Hz/*.ogg`.
+  - No se borra el soporte viejo: se elige automáticamente.
+- Se mantienen los arreglos de r3/r4:
+  - Datos por FTP sin `copiado.ok`.
+  - `buscar_raiz()` exige `imagen.kofimg` + `Data/`.
+  - Diagnóstico en `/dev_hdd0/tmp/kof_resultado.txt`.
+  - Busca también en el otro TITLE_ID.
+  - Builder de Windows en el helper.
 
 ## Audio moderno (detalle)
 
 `Data/game/voice.dat` es un contenedor de 2687 WAV PCM16 mono ~24 kHz, en el
 mismo orden que los 2687 cues de efectos/voces. Los 91 OGG de BGM tienen los
 mismos nombres que la tabla de música (`BGM00`, `BGM00LOOP`, `21`, `21LOOP`,
-`dummy`, ...). El port detecta esta copia automáticamente.
+`dummy`, ...).
 
 En PS3 el OGG se decodifica con `libvorbisfile` del SDK. En PC se puede probar
 compilando con `-DKOF_VORBIS`.
@@ -85,7 +90,7 @@ Se probó con el `Data` completo y sin `movie/`; en ambos casos terminó con
 
 ## Publicar en GitHub
 
-1. Crear el release desde el tag `ps3-release-2026-12-05-r4`.
+1. Crear el release desde el tag `ps3-release-2026-12-05-r5`.
 2. Subir `build/ps3_release/kof02um-ps3-release.zip` y
    `build/ps3_release/kof02um-ps3-data-helper.zip`.
 3. No subir `build/ps3_data/kofj/` ni ningún dato del juego.

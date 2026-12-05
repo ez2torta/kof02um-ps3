@@ -43,7 +43,7 @@ Descargá `kof02um-ps3-data-helper.zip` y descomprimilo. Adentro están
    ```
 
    `copiado.ok` es un archivo vacío de compatibilidad con los PKG viejos
-   (r1/r2). En r4 no molesta.
+   (r1/r2). En r5 no molesta.
 
 Si no querés copiar las películas (la PS3 arranca con `KOF_SDL_NO_MOVIES=1`),
 usá `-SinPeliculas`:
@@ -104,7 +104,7 @@ Revisá por FTP:
   que tiene `Data/`.
 - `copia incompleta y no hay USB con la carpeta kofj` → estás con un PKG
   r1/r2 y falta `copiado.ok`. Creá un archivo vacío con ese nombre dentro de
-  `kofj/`, o instalá el PKG r4.
+  `kofj/`, o instalá el PKG r5.
 - Si tenés un USB conectado con una carpeta `kofj/` vieja, el port la usa
   **antes** que el disco interno. Desconectá el USB o actualizá esa carpeta.
 

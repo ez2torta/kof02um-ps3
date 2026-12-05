@@ -39,20 +39,25 @@ Guía paso a paso: [`INSTALL.md`](INSTALL.md) y
 
 ## Release actual
 
-- Tag del repo principal: `ps3-release-2026-12-05-r4`.
+- Tag del repo principal: `ps3-release-2026-12-05-r5`.
+- Nombre en el XMB: `KOF2002UM PS3 release (r5)`.
 - Asset principal: `kof02um-ps3-release.zip` (54 MB; los dos PKG con icono,
   wallpaper e `imagen.kofimg` dentro + README + SHA256SUMS).
 - Helper: `kof02um-ps3-data-helper.zip` (909 KB; `imagen.kofimg`, builder de
   Linux/macOS, builder de Windows y LEEME + SHA256SUMS).
 - SHA256:
   ```text
-  2e453e61f78b0cc9a1bee5940ddaff0a67f18732463937e0eb29053cc82d4bf5  kof02um-ps3-release.zip
-  fd58b9504bc74740b227f30be2d2894da70656cbd3f2c54ebc2ef1339638a3b7  kof02um-ps3-data-helper.zip
+  daf382bd463a86ea015a952d3875fe6cc9ea3ea2490e29ea28cc76d8b5e02045  kof02um-ps3-release.zip
+  11dcb6bd1aadd2e2f824643278ee3186d84b06f2110acd903174a3f8fb77e79d  kof02um-ps3-data-helper.zip
   ```
 - Notas: [`RELEASE_NOTES.md`](RELEASE_NOTES.md).
 
-### Cambios de r4
+### Cambios de r5
 
+- **Menús y winquotes sin tirones**: la decodificación OGG pasó a un hilo de
+  prioridad 1100 (el juego usa 1000); los efectos cargan en 1050.
+- **BGM con intro + loop**: `BGMxx` + `BGMxxLOOP`; `BGMxxLOOP` también sirve
+  solo.
 - **Audio para las dos copias de Steam**: XACT (2015) y `voice.dat` + OGG
   (moderna). Se elige automáticamente; no se borra el soporte viejo.
 - **Arregla el cierre instantáneo al subir `kofj/` por FTP**: ya no hace falta
