@@ -5,6 +5,10 @@ Este repo es **solo de distribución**: README, instrucciones y releases. El
 código y el build están en el repo canónico
 [`ez2torta/kof02um_decomp`](https://github.com/ez2torta/kof02um_decomp).
 
+![Icono](assets/ICON0.PNG)
+
+![Wallpaper](assets/PIC1.PNG)
+
 ## Requisitos
 
 - PS3 con CFW/HEN y un instalador de PKG (Package Manager / multiMAN).
@@ -32,11 +36,12 @@ Detalle completo: [`INSTALL.md`](INSTALL.md).
 
 ## Release actual
 
-- Tag del repo principal: `ps3-release-2026-12-05`.
+- Tag del repo principal: `ps3-release-2026-12-05-r1`.
 - Asset: `kof02um-ps3-release.zip` (51 MB; los dos PKG + README + SHA256SUMS).
+- Incluye icono y wallpaper nuevos (`ICON0.PNG`, `PIC0.PNG`, `PIC1.PNG`).
 - SHA256:
   ```text
-  42d90d0bf8d55600e41a51585bbf6508910361dcce0809c82cc280f918ca684b
+  a4d5a1e26e3477a392d9a4de7ad934a7e6102b8ebcf9a283565c0c4315499256
   ```
 - Notas: [`RELEASE_NOTES.md`](RELEASE_NOTES.md).
 

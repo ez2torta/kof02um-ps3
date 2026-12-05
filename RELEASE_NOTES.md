@@ -1,7 +1,7 @@
-# Release — PS3 (2026-12-05)
+# Release — PS3 (2026-12-05, r1)
 
-Tag del repo canónico: `ps3-release-2026-12-05`
-Commit de referencia: `c6c92b6` (rama `port/linux-round-closure`)
+Tag: `ps3-release-2026-12-05-r1`
+Repo canónico: `ez2torta/kof02um_decomp` (commit de referencia `058f6bd`)
 
 ## Assets
 
@@ -14,8 +14,15 @@ Commit de referencia: `c6c92b6` (rama `port/linux-round-closure`)
 SHA256 del ZIP:
 
 ```text
-42d90d0bf8d55600e41a51585bbf6508910361dcce0809c82cc280f918ca684b  kof02um-ps3-release.zip
+a4d5a1e26e3477a392d9a4de7ad934a7e6102b8ebcf9a283565c0c4315499256  kof02um-ps3-release.zip
 ```
+
+## Novedades de esta revisión
+
+- Icono del XMB nuevo (`ICON0.PNG`).
+- Fondo/wallpaper del juego (`PIC0.PNG` y `PIC1.PNG`).
+- Los dos PKG (720p y 1080p) llevan el arte dentro.
+- El arte es propio (texto y formas), sin assets del juego.
 
 ## Datos
 
