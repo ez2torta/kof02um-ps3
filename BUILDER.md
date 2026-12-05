@@ -39,10 +39,10 @@ tools/preparar_datos.sh /media/usb/kofj --data "/ruta/Data" --sin-peliculas
 
 ## Página web estática
 
-Está en [`web/`](web/):
+Está en [`docs/`](docs/):
 
 ```text
-https://github.com/ez2torta/kof02um-ps3/tree/main/web
+https://github.com/ez2torta/kof02um-ps3/tree/main/docs
 ```
 
 Si GitHub Pages está activo:

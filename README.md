@@ -38,7 +38,7 @@ Guía paso a paso: [`INSTALL.md`](INSTALL.md) y
 [`windows/LEEME-WINDOWS.md`](windows/LEEME-WINDOWS.md).
 
 Builder de datos (`kofj/`): [`BUILDER.md`](BUILDER.md) y página web
-[`web/`](web/).
+[`docs/`](docs/).
 
 ## Release actual
 
