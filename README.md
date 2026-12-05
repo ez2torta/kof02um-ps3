@@ -37,6 +37,9 @@ tu `Data\`; después subís esa carpeta por FTP a la ruta del PKG instalado.
 Guía paso a paso: [`INSTALL.md`](INSTALL.md) y
 [`windows/LEEME-WINDOWS.md`](windows/LEEME-WINDOWS.md).
 
+Builder de datos (`kofj/`): [`BUILDER.md`](BUILDER.md) y página web
+[`web/`](web/).
+
 ## Release actual
 
 - Tag del repo principal: `ps3-release-2026-12-05-r5`.

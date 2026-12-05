@@ -81,6 +81,8 @@ que borrar nada. En r5 el OGG se decodifica en un hilo de baja prioridad y
 
 Guía completa: `windows\LEEME-WINDOWS.md`.
 
+Builder de datos y página web: [`BUILDER.md`](BUILDER.md).
+
 ## 4. USB (opcional)
 
 El port también busca `kofj/` en `/dev_usb000`, `/dev_usb001` y
