@@ -43,8 +43,7 @@ Detalle completo: [`INSTALL.md`](INSTALL.md).
 - SHA256:
   ```text
   44a5aaabc1ddbaea95b51586696f9af91c9026905f5b32d121ccc6275f505b8b  kof02um-ps3-release.zip
-  ff1c861b6bedc276ecabe92b0f070cd8bc7651a7990de83010205dfd5588a44f  kof02um-ps3-data-helper.zip
-  ```
+  e6fef468b05515384a5d25f44b653a9b2c33a3da5d0e239b133f34aa548bc7f4  kof02um-ps3-data-helper.zip  ```
 - Notas: [`RELEASE_NOTES.md`](RELEASE_NOTES.md).
 
 ## Por qué no hay un PKG único con datos
