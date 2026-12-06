@@ -1,12 +1,12 @@
-# KOF 2002 UM — PS3 release (2026-12-06, r13)
+# KOF 2002 UM — PS3 release (2026-12-06, r14)
 
-Tag: `ps3-release-2026-12-06-r13`
-Nombre en el XMB: **KOF2002UM PS3 release (r13)**
+Tag: `ps3-release-2026-12-06-r14`
+Nombre en el XMB: **KOF2002UM PS3 release (r14)**
 Repo de distribución: `ez2torta/kof02um-ps3`
 
 ## Assets
 
-- `kof02um-ps3-1080-r13.pkg` — 27 MB
+- `kof02um-ps3-1080-r14.pkg` — 27 MB
   - TITLE_ID `KOF0J2108`, solo 1080p.
   - Incluye `USRDIR/kofj/imagen.kofimg`, `USRDIR/aviso.png`, icono, `PIC0`
     y wallpaper.
@@ -15,7 +15,7 @@ Repo de distribución: `ez2torta/kof02um-ps3`
 SHA256:
 
 ```text
-0c7f965a2b8be18677dc254a3482e2c86c9adf2219048df00fcd27448f774c86  kof02um-ps3-1080-r13.pkg
+f334ac419aa9f181a33e31c5c0227c2cc2a5843fb0dbcfc6c060d13f66f57269  kof02um-ps3-1080-r14.pkg
 ```
 
 ## Novedades de esta revisión
@@ -62,4 +62,4 @@ El release **no incluye `Data/`**. La carpeta va en
 ## Historial
 
 Las notas de cada revisión están en `RELEASE_R6.md`, `RELEASE_R7.md`,
-`RELEASE_R8.md`, `RELEASE_R9.md`, `RELEASE_R10.md` y `RELEASE_R13.md`.
+`RELEASE_R8.md`, `RELEASE_R9.md`, `RELEASE_R10.md` y `RELEASE_R14.md`.
