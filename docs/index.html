@@ -114,7 +114,9 @@
     <p class="mini">
       En Chrome/Edge podés elegir la raíz de un USB FAT32 y la página crea
       <code>kofj/</code> con <code>imagen.kofimg</code>, <code>copiado.ok</code> y
-      <code>Data/</code>. Para el disco interno de la PS3, copiá después por FTP.
+      <code>Data/</code>. Chrome no permite nombres con <code>~</code>: se
+      salta <code>~settings.bin</code> (el port no lo usa). Para el disco
+      interno de la PS3, copiá después por FTP.
       Si activás <strong>Generar audio XACT</strong>, después de copiar
       <code>Data/</code> decodifica los OGG con Web Audio y escribe los cuatro
       bancos PCM con los loops reales dentro de <code>kofj/Data/game/</code>.

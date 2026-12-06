@@ -23,6 +23,16 @@
     : "Este navegador solo valida; para copiar usá Chrome/Edge de escritorio.";
   if (!tienePicker) copiar.title = "File System Access API no disponible";
 
+  function nombreValido(nombre) {
+    if (!nombre || nombre === "." || nombre === "..") return false;
+    if (/[<>:"/\\|?*\x00-\x1f]/.test(nombre)) return false;
+    /* Chrome/File System Access rechaza nombres con ~ (ej. ~settings.bin). */
+    if (nombre.includes("~")) return false;
+    if (/[. ]$/.test(nombre)) return false;
+    if (/^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(\..*)?$/i.test(nombre)) return false;
+    return true;
+  }
+
   function formatoBytes(n) {
     if (n < 1024) return n + " B";
     if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
@@ -165,12 +175,21 @@
       await escribirBlob(kofj, "copiado.ok", new Blob([]));
 
       const lista = [];
+      const invalidos = [];
       for (const file of archivos) {
         const rel = rutaRelativa(file);
         if (!rel.length) continue;
         if (rel[0] === "salida") continue;
         if (sinPeliculas.checked && rel[0] === "movie") continue;
+        if (rel.some((parte) => !nombreValido(parte))) {
+          invalidos.push(rel.join("/"));
+          continue;
+        }
         lista.push({ file, rel });
+      }
+      if (invalidos.length) {
+        copiaEstado.textContent = "Saltando " + invalidos.length +
+          " archivo(s) con nombre no permitido en este destino.";
       }
       const totalBytes = lista.reduce((s, x) => s + x.file.size, 0);
       let hechos = 0;
@@ -179,8 +198,12 @@
 
       for (let i = 0; i < lista.length; i++) {
         const { file, rel } = lista[i];
-        const dir = await asegurarDir(dataDir, rel.slice(0, -1));
-        await escribirBlob(dir, rel[rel.length - 1], file);
+        try {
+          const dir = await asegurarDir(dataDir, rel.slice(0, -1));
+          await escribirBlob(dir, rel[rel.length - 1], file);
+        } catch (e) {
+          throw new Error("archivo " + rel.join("/") + ": " + (e && e.message ? e.message : e));
+        }
         hechos++;
         bytes += file.size;
         const pct = totalBytes ? (bytes / totalBytes) * 100 : 100;
@@ -196,7 +219,9 @@
       }
       copiaEstado.textContent =
         "Listo: kofj/ creado con " + hechos.toLocaleString("es") +
-        " archivos (" + formatoBytes(bytes) + ").";
+        " archivos (" + formatoBytes(bytes) + ")." +
+        (invalidos.length ? " Se saltaron " + invalidos.length +
+          " archivo(s) que Chrome no permite escribir (ej. ~settings.bin)." : "");
       progreso.style.width = "100%";
 
       if (generarXact.checked) {
