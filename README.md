@@ -15,15 +15,15 @@ código y el build están en el repo canónico
 - Una copia legal del juego en PC (la carpeta `Data/`).
 - **No se incluyen datos del juego**: los aporta cada usuario.
 
-## Instalación rápida (r6)
+## Instalación rápida (r11)
 
-1. Descargá `kof02um-ps3-1080-r6.pkg` del release.
+1. Descargá `kof02um-ps3-1080-r11.pkg` del release.
 2. Instalalo desde el XMB (`Install Package Files`).
 3. Armá `kofj/` con el builder (abajo).
 4. Copiá `kofj/` al disco interno o a un USB.
 5. Iniciá el juego.
 
-El PKG r6 es **solo 1080p**, pero la consola baja a 720/480 si no hay 1080.
+El PKG r11 es **solo 1080p**, pero la consola baja a 720/480 si no hay 1080.
 Incluye `USRDIR/kofj/imagen.kofimg`, icono, `PIC0` y wallpaper.
 
 ## Cómo armar los datos correctamente
@@ -76,7 +76,7 @@ windows\preparar_datos.bat
 Ese builder copia `imagen.kofimg` + `Data/` + `copiado.ok`, pero **no
 convierte audio**. Sirve si tu `Data` ya tiene los cuatro bancos XACT de
 2015. Si tu copia es la moderna (`voice.dat` + OGG), usá el builder web para
-generar el audio; si no, r6 no va a tener sonido.
+generar el audio; si no, r11 no va a tener sonido.
 
 Detalle: [`windows/LEEME-WINDOWS.md`](windows/LEEME-WINDOWS.md).
 
@@ -101,7 +101,7 @@ Requiere `ffmpeg`.
 
 ### Dónde va
 
-Disco interno (r6, TITLE_ID `KOF0J2108`):
+Disco interno (r11, TITLE_ID `KOF0J2108`):
 
 ```text
 /dev_hdd0/game/KOF0J2108/USRDIR/kofj/
@@ -117,38 +117,44 @@ No pongas `Data/` dentro de otra carpeta: tiene que ser `kofj/Data/...`.
 
 ## Audio y loops
 
-r6 usa **XACT** y respeta `bucle_inicio`/`bucle_largo` del `.xwb`. No tiene
+r11 usa **XACT** y respeta `bucle_inicio`/`bucle_largo` del `.xwb`. No tiene
 el camino moderno `voice.dat`/OGG de r5.
 
 - Si tu `Data` es de 2015 y ya trae los cuatro `.xwb/.xsb`, el builder solo
   los copia.
 - Si tu `Data` es moderna, el builder web genera los cuatro bancos PCM; sin
-  esos archivos r6 no tiene sonido.
+  esos archivos r11 no tiene sonido.
 - Los loops reales salen del XACT 2015. Los cues de win/menú cortos quedan
   sin loop.
 
 ## Release actual
 
-- Tag del repo principal: `ps3-release-2026-12-06-r6`.
-- Nombre en el XMB: `KOF2002UM PS3 release (r6)`.
-- Asset: `kof02um-ps3-1080-r6.pkg` (27 MB).
+- Tag del repo principal: `ps3-release-2026-12-06-r11`.
+- Nombre en el XMB: `KOF2002UM PS3 release (r11)`.
+- Asset: `kof02um-ps3-1080-r11.pkg` (27 MB).
 - SHA256:
   ```text
-  34125985dcc77e60b12f6d0df7d34a6f33c87ad71cb151e80d9079eaa21a1c61  kof02um-ps3-1080-r6.pkg
+  7c0e58d7e95872df00b5ef4ab8284eded3b0b4dd637e54c1eeff5d63ab6d717d  kof02um-ps3-1080-r11.pkg
   ```
 - Notas: [`RELEASE_R6.md`](RELEASE_R6.md).
 
-### Cambios de r6
+### Cambios de r11
 
+- Menú de práctica: vuelve la fila original **KEY SETTING / HELP & OPTIONS**
+  (el BUTTON CONFIG del juego). **VISUALIZACIÓN** pasa a la fila COMMAND, que
+  antes estaba vacía, y se quitó el bloqueo que dejaba esa fila sin efecto.
+- Splash trilingüe al inicio, **20 segundos o Start**, antes de cargar datos.
+- Persistencia de BATTLE SETTING en `salida/ajustes.bin`.
+- En la pantalla BOTONES de la pausa, RESTAURAR/VOLVER aceptan A/B/C/D.
 - Base v11 (`42ff796`), compilada con `OPT=2` para recuperar rendimiento.
 - Solo 1080p; la consola baja a 720/480 si hace falta.
-- Audio XACT y loop real del `.xwb`, sin el hilo/OGG de r5.
+- Audio XACT y loop real del `.xwb`.
 - Icono, wallpaper e `imagen.kofimg` incluidos.
 
 ## Por qué no hay un PKG único con datos
 
 El `pkg` de psl1ght v0.6 hace *segfault* al empaquetar 1.2–1.5 GB. Por eso el
-reparto es **PKG del ejecutable + `Data/` externo**. El PKG r6 ya incluye
+reparto es **PKG del ejecutable + `Data/` externo**. El PKG r11 ya incluye
 `USRDIR/kofj/imagen.kofimg`; solo falta tu `Data/` y el audio.
 
 ## Compatibilidad de `imagen.kofimg`
