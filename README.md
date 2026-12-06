@@ -42,27 +42,25 @@ Builder de datos (`kofj/`): [`BUILDER.md`](BUILDER.md) y página web
 
 ## Release actual
 
-- Tag del repo principal: `ps3-release-2026-12-05-r5`.
-- Nombre en el XMB: `KOF2002UM PS3 release (r5)`.
-- Asset principal: `kof02um-ps3-release.zip` (54 MB; los dos PKG con icono,
-  wallpaper e `imagen.kofimg` dentro + README + SHA256SUMS).
-- Helper: `kof02um-ps3-data-helper.zip` (909 KB; `imagen.kofimg`, builder de
-  Linux/macOS, builder de Windows y LEEME + SHA256SUMS).
+- Tag del repo principal: `ps3-release-2026-12-06-r6`.
+- Nombre en el XMB: `KOF2002UM PS3 release (r6)`.
+- Asset: `kof02um-ps3-1080-r6.pkg` (27 MB; 1080p con icono, wallpaper e
+  `imagen.kofimg`; la consola baja a 720/480 si hace falta).
+- Builder: [`BUILDER.md`](BUILDER.md) / [`docs/`](docs/) (web + Windows +
+  Linux/macOS).
 - SHA256:
   ```text
-  daf382bd463a86ea015a952d3875fe6cc9ea3ea2490e29ea28cc76d8b5e02045  kof02um-ps3-release.zip
-  11dcb6bd1aadd2e2f824643278ee3186d84b06f2110acd903174a3f8fb77e79d  kof02um-ps3-data-helper.zip
+  34125985dcc77e60b12f6d0df7d34a6f33c87ad71cb151e80d9079eaa21a1c61  kof02um-ps3-1080-r6.pkg
   ```
 - Notas: [`RELEASE_NOTES.md`](RELEASE_NOTES.md).
 
-### Cambios de r5
+### Cambios de r6
 
-- **Menús y winquotes sin tirones**: la decodificación OGG pasó a un hilo de
-  prioridad 1100 (el juego usa 1000); los efectos cargan en 1050.
-- **BGM con intro + loop**: `BGMxx` + `BGMxxLOOP`; `BGMxxLOOP` también sirve
-  solo.
-- **Audio para las dos copias de Steam**: XACT (2015) y `voice.dat` + OGG
-  (moderna). Se elige automáticamente; no se borra el soporte viejo.
+- **Vuelve a la base v11** (`42ff796`), que anda bien gráficamente.
+- **`OPT=2`**, como v11, para recuperar rendimiento.
+- **Solo 1080p**: la consola elige 720/480 si no hay 1080.
+- **Audio XACT** y loop real del `.xwb`; sin el hilo/OGG de r5.
+- Icono, wallpaper e `imagen.kofimg` incluidos.
 - **Arregla el cierre instantáneo al subir `kofj/` por FTP**: ya no hace falta
   `copiado.ok`.
 - Si falta `imagen.kofimg`, el log dice exactamente qué carpeta tiene imagen y
