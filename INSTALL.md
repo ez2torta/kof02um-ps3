@@ -1,150 +1,74 @@
-# Instalación en PS3
+# Instalación en PS3 (r6)
 
-El **PKG ya incluye `USRDIR/kofj/imagen.kofimg`**. Lo único que tenés que
-aportar es la carpeta `Data/` de tu copia legal del juego. Sirve la versión
-moderna de Steam (con rollback e idiomas).
+El release r6 es **un solo PKG 1080p**. La consola baja a 720/480 si no hay
+1080. Incluye `USRDIR/kofj/imagen.kofimg`, icono, `PIC0` y wallpaper.
 
-## 1. PKG
+## 1. Instalar el PKG
 
-| Archivo | Título | TITLE_ID |
-|---|---|---|
-| `kof_prueba_720_jugable.pkg` | KOF2002UM PS3 release (r5) | `KOF0J0720` |
-| `kof_prueba_1080_jugable.pkg` | KOF2002UM PS3 release (r5) | `KOF0J2108` |
+| Archivo | TITLE_ID |
+|---|---|
+| `kof02um-ps3-1080-r6.pkg` | `KOF0J2108` |
 
-Instalá **uno** desde el XMB (`Install Package Files`). No hace falta instalar
-los dos.
+Instalalo desde el XMB (`Install Package Files`).
 
-## 2. Solo `Data/` en el disco interno
+## 2. Armar `kofj/`
 
-Después de instalar el PKG ya existe:
+### Builder web (recomendado para Data moderna)
 
-```text
-/dev_hdd0/game/KOF0J0720/USRDIR/kofj/imagen.kofimg   (720p)
-/dev_hdd0/game/KOF0J2108/USRDIR/kofj/imagen.kofimg   (1080p)
+**https://ez2torta.github.io/kof02um-ps3/**
+
+En Chrome/Edge:
+
+1. Elegí `Data` y validá.
+2. Marcá **Generar audio XACT PCM**.
+3. Elegí la raíz del USB o una carpeta.
+4. La página crea `kofj/` con `imagen.kofimg`, `copiado.ok`, `Data/` y los
+   cuatro bancos XACT en `Data/game/`.
+
+No sube nada. Tarda varios minutos y ocupa ~421 MB. Los loops reales salen
+del XACT 2015; los jingles de win/menú no se loopean. Chrome salta
+`~settings.bin` porque no permite `~`; el port no usa ese archivo.
+
+### Windows
+
+El helper `kof02um-ps3-data-helper.zip` trae `windows\preparar_datos.bat`.
+Copia `imagen.kofimg` + `Data/` + `copiado.ok`, pero **no convierte audio**.
+Sirve si tu `Data` ya trae los cuatro bancos XACT de 2015. Para Data moderna,
+usá el builder web.
+
+### Linux/macOS
+
+```bash
+tools/preparar_datos.sh /media/usb/kofj --data "/ruta/Data"
 ```
 
-Copiá tu `Data/` por FTP dentro de `kofj/`:
+Para audio moderno, usá `tools/audio/reconstruir_xact.py` del repo principal
+(requiere `ffmpeg`), o el builder web.
+
+## 3. Dónde va
+
+Disco interno:
 
 ```text
-/dev_hdd0/game/KOF0J0720/USRDIR/kofj/Data/...
+/dev_hdd0/game/KOF0J2108/USRDIR/kofj/
 ```
 
-o para 1080p:
-
-```text
-/dev_hdd0/game/KOF0J2108/USRDIR/kofj/Data/...
-```
-
-Tiene que quedar `kofj/imagen.kofimg` y `kofj/Data/` en la **misma** carpeta.
-No copies `imagen.kofimg` si ya está: el PKG la trae.
-
-### Audio: copia vieja y copia moderna
-
-El port r5 soporta las dos:
-
-- Copia 2015: `Data/game/se_wavebank.xwb`, `bgm_wavebank.xwb`,
-  `se_soundbank.xsb`, `bgm_soundbank.xsb`.
-- Copia moderna (rollback/idiomas): `Data/game/voice.dat` (2687 WAV) y
-  `Data/BGM/UM48000Hz/*.ogg` + `Data/BGM/48000Hz/*.ogg`.
-
-Si existen los `.xwb/.xsb`, usa XACT; si no, detecta `voice.dat` + OGG. No hay
-que borrar nada. En r5 el OGG se decodifica en un hilo de baja prioridad y
-`BGMxx` + `BGMxxLOOP` se reproducen como intro + bucle.
-
-## 3. Windows + FTP (lo más común)
-
-1. Descargá `kof02um-ps3-data-helper.zip` y descomprimilo.
-2. Doble clic en `windows\preparar_datos.bat`.
-3. Pegá o arrastrá la ruta de tu `Data\` de Steam, por ejemplo:
-
-   ```text
-   C:\Program Files (x86)\Steam\steamapps\common\The King of Fighters 2002 Unlimited Match\Data
-   ```
-
-4. El builder crea `kofj\` con `imagen.kofimg`, `Data\` y `copiado.ok`.
-5. Subí el contenido de `kofj\` por FTP a:
-
-   - 720p: `/dev_hdd0/game/KOF0J0720/USRDIR/kofj/`
-   - 1080p: `/dev_hdd0/game/KOF0J2108/USRDIR/kofj/`
-
-### FileZilla
-
-- **Servidor:** IP de la PS3.
-- **Puerto:** 21.
-- **Protocolo:** FTP.
-- **Cifrado:** sin cifrado.
-- **Usuario/contraseña:** los de tu servidor FTP (webMAN/multiMAN suele usar
-  `anonymous` con contraseña vacía; si lo cambiaste, usá el tuyo).
-- **Transferencia:** binaria (`Transferencia > Tipo de transferencia >
-  Binario`).
-- **Modo:** pasivo.
-
-Guía completa: `windows\LEEME-WINDOWS.md`.
-
-Builder de datos y página web: [`BUILDER.md`](BUILDER.md).
-
-## 4. USB (opcional)
-
-El port también busca `kofj/` en `/dev_usb000`, `/dev_usb001` y
-`/dev_usb002`. Para USB hace falta la imagen:
+USB:
 
 ```text
 USB/kofj/
-  imagen.kofimg
-  Data/...
 ```
 
-Podés armar ese `kofj/` con el helper de Windows o, en Linux/macOS:
+Tiene que quedar `kofj/imagen.kofimg` y `kofj/Data/...` en la misma carpeta.
 
-```bash
-bash preparar_datos.sh --data "/ruta/Data" /media/usb/kofj
-# o sin películas (PS3 usa KOF_SDL_NO_MOVIES=1):
-bash preparar_datos.sh --data "/ruta/Data" --sin-peliculas /media/usb/kofj
-```
+## 4. Audio
 
-## 5. Si se cierra al toque
+r6 usa **XACT**, no `voice.dat`/OGG. Si no hay cuatro bancos XACT en
+`Data/game/`, no hay sonido. El builder web los genera con loops reales.
 
-Revisá por FTP:
+## 5. Notas
 
-```text
-/dev_hdd0/game/KOF0J0720/USRDIR/kofj/salida/log.txt
-/dev_hdd0/tmp/kof_resultado.txt
-```
-
-- `no se encontro kofj/imagen.kofimg` → falta `imagen.kofimg` en la carpeta
-  que tiene `Data/`. Subila junto a `Data/`.
-- `sonido: no se pudieron abrir los bancos` → no encontró ni los `.xwb/.xsb`
-  viejos ni `Data/game/voice.dat` + `Data/BGM/*.ogg`.
-- `copia incompleta y no hay USB con la carpeta kofj` → estás con un PKG
-  r1/r2 y falta `copiado.ok`. Creá un archivo vacío `copiado.ok` dentro de
-  `kofj/`, o instalá el PKG r5.
-- Si hay un USB conectado con un `kofj/` viejo, el port lo usa antes que el
-  disco interno. Desconectá el USB o actualizá esa carpeta.
-
-## 6. Compatibilidad de `imagen.kofimg`
-
-El código traducido es de la **build Steam 2015 x86**:
-
-| Build | Imagen | Estado |
-|---|---|---|
-| Steam 2015 x86 (viejo) | `image_size=0x297f000`, `entry=0x2d3356` | **Soportada** |
-| Steam nuevo x86 | `image_size=0x4016000`, `entry=0x55092a` | **No**: mapea y muere al entrar |
-| Steam nuevo x64 | PE32+ | **No**: el runtime es x86 |
-
-Por eso el PKG y el helper traen la imagen vieja. **No generes la imagen desde
-el exe nuevo**: usá la incluida. El `Data/` del build nuevo arranca con la
-imagen vieja (probado 600 frames con el `Data` del mod), aunque la paridad
-completa no está garantizada.
-
-Si tenés el exe viejo **desempaquetado**, podés regenerarla:
-
-```bash
-python3 tools/pe/volcar_imagen.py build/KingOfFighters2002UM_unpacked.exe imagen.kofimg
-```
-
-## 7. Notas
-
-- El port PS3 es una versión de prueba: no tiene toda la paridad de PC.
-- El modo NeoGeo con el KOF2002 vanilla sigue bloqueado en el PSEL.
-- El PKG es homebrew (psl1ght); requiere CFW/HEN.
-- No se distribuyen datos del juego: usá tu copia legal.
+- Requiere CFW/HEN.
+- El port es una versión de prueba; no tiene toda la paridad de PC.
+- El modo NeoGeo con KOF2002 vanilla sigue bloqueado en el PSEL.
+- No se distribuyen datos del juego.
