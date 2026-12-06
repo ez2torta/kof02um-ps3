@@ -1,13 +1,13 @@
-# Instalación en PS3 (r12)
+# Instalación en PS3 (r13)
 
-El release r12 es **un solo PKG 1080p**. La consola baja a 720/480 si no hay
+El release r13 es **un solo PKG 1080p**. La consola baja a 720/480 si no hay
 1080. Incluye `USRDIR/kofj/imagen.kofimg`, icono, `PIC0` y wallpaper.
 
 ## 1. Instalar el PKG
 
 | Archivo | TITLE_ID |
 |---|---|
-| `kof02um-ps3-1080-r12.pkg` | `KOF0J2108` |
+| `kof02um-ps3-1080-r13.pkg` | `KOF0J2108` |
 
 Instalalo desde el XMB (`Install Package Files`).
 
@@ -63,7 +63,7 @@ Tiene que quedar `kofj/imagen.kofimg` y `kofj/Data/...` en la misma carpeta.
 
 ## 4. Audio
 
-r12 usa **XACT**, no `voice.dat`/OGG. Si no hay cuatro bancos XACT en
+r13 usa **XACT**, no `voice.dat`/OGG. Si no hay cuatro bancos XACT en
 `Data/game/`, no hay sonido. El builder web los genera con loops reales.
 
 ## 5. Notas
