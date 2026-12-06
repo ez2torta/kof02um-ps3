@@ -103,6 +103,7 @@
     <h2>2. Copiar <code>kofj/</code></h2>
     <div class="fila">
       <label><input id="sinPeliculas" type="checkbox" checked> Omitir <code>movie/</code> (recomendado)</label>
+      <label><input id="generarXact" type="checkbox"> Generar audio XACT PCM (experimental, tarda)</label>
     </div>
     <div class="fila" style="margin-top:12px">
       <button id="copiar" disabled>Copiar a una carpeta...</button>
@@ -114,6 +115,9 @@
       En Chrome/Edge podés elegir la raíz de un USB FAT32 y la página crea
       <code>kofj/</code> con <code>imagen.kofimg</code>, <code>copiado.ok</code> y
       <code>Data/</code>. Para el disco interno de la PS3, copiá después por FTP.
+      Si activás <strong>Generar audio XACT</strong>, después de copiar
+      <code>Data/</code> decodifica los OGG con Web Audio y escribe los cuatro
+      bancos PCM con los loops reales dentro de <code>kofj/Data/game/</code>.
     </p>
   </section>
 
@@ -152,11 +156,11 @@
     <p class="mini">
       Si tu copia es la moderna (rollback/idiomas), el port usa
       <code>Data/game/voice.dat</code> + <code>Data/BGM/*.ogg</code>.
-      Si querés el camino XACT rápido, generá los cuatro bancos con
-      <code>tools/audio/reconstruir_xact.py</code> y copialos a
-      <code>Data/game/</code>. Si no, no hace falta: el port detecta solo.
-      <strong>Esta página no convierte OGG/voice.dat a XACT:</strong> solo
-      valida y copia. La conversión con loops reales se hace en PC con
+      Si activás <strong>Generar audio XACT</strong>, la página decodifica
+      <code>voice.dat</code> y los OGG con Web Audio, escribe los cuatro bancos
+      PCM y aplica los loops reales del XACT 2015. Es experimental y pesa
+      ~421 MB; tarda varios minutos. Necesita Chrome/Edge de escritorio.
+      La alternativa es <code>tools/audio/reconstruir_xact.py</code> en PC con
       <code>ffmpeg</code>.
     </p>
   </section>
@@ -167,6 +171,7 @@
     <span class="badge">Chrome/Edge para copiar</span>
   </p>
 </main>
+<script src="audio.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

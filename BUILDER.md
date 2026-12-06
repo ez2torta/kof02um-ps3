@@ -81,7 +81,7 @@ python3 tools/audio/reconstruir_xact.py \
     --data "/ruta/Data" --imagen datos/imagen.kofimg --out /ruta/salida
 ```
 
-Requiere `ffmpeg`. Copiá los cuatro a `Data/game/`. La página web **no**
-hace esta conversión: solo valida y copia.
+Requiere `ffmpeg`. Copiá los cuatro a `Data/game/`. La página web también
+puede hacer esta conversión en Chrome/Edge, sin subir nada.
 
 No subas `Data/` ni audio al release: son datos del juego.

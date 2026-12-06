@@ -6,6 +6,7 @@
   const validar = $("validar");
   const copiar = $("copiar");
   const sinPeliculas = $("sinPeliculas");
+  const generarXact = $("generarXact");
   const estado = $("estado");
   const checks = $("checks");
   const copiaEstado = $("copiaEstado");
@@ -197,6 +198,23 @@
         "Listo: kofj/ creado con " + hechos.toLocaleString("es") +
         " archivos (" + formatoBytes(bytes) + ").";
       progreso.style.width = "100%";
+
+      if (generarXact.checked) {
+        if (!window.KofAudio) throw new Error("no se cargó audio.js");
+        const mapa = new Map();
+        for (const file of archivos) {
+          const rel = rutaRelativa(file);
+          if (rel.length) mapa.set(rel.join("/"), file);
+        }
+        copiaEstado.textContent = "Generando audio XACT...";
+        progreso.style.width = "0%";
+        await window.KofAudio.generar(kofj, mapa, (texto, pct) => {
+          copiaEstado.textContent = texto;
+          if (typeof pct === "number") progreso.style.width = Math.max(0, Math.min(100, pct)).toFixed(1) + "%";
+        });
+        progreso.style.width = "100%";
+        copiaEstado.textContent = "Listo: kofj/ con audio XACT PCM generado.";
+      }
     } catch (e) {
       copiaEstado.textContent = "Error copiando: " + (e && e.message ? e.message : e);
     } finally {
