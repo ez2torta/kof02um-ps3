@@ -7,6 +7,7 @@
 
   const RATE = 24000;
   const PCM16 = 0x80000000;
+  const MIN_LOOP_SECONDS = 20;
 
   function alinear(n, a = 2048) {
     return Math.ceil(n / a) * a;
@@ -235,9 +236,11 @@
       if (!file) throw new Error("falta BGM para " + nombre);
       const f32 = await decodificarOgg(file);
       const total = f32.length;
-      let loopIni = 0, loopLargo = total;
+      let loopIni = 0, loopLargo = 0;
       const info = cues.loops[nombre];
-      if (info) {
+      const marcado = cues.loop && cues.loop[nombre] === 1;
+      const largoOk = nombre.endsWith("LOOP") || total >= MIN_LOOP_SECONDS * RATE;
+      if (marcado && largoOk && info) {
         const [viejoTotal, viejoIni, viejoFreq] = info;
         const esperado = viejoTotal * RATE / viejoFreq;
         if (viejoIni > 0 && Math.abs(esperado - total) <= Math.max(1000, Math.floor(total / 100))) {
@@ -246,6 +249,9 @@
             loopIni = ini;
             loopLargo = total - ini;
           }
+        } else {
+          loopIni = 0;
+          loopLargo = total;
         }
       }
       const pcm = floatAPcm16(f32);
