@@ -15,7 +15,9 @@ SHA256:
 - **KEY SETTING** vuelve a abrir el BUTTON CONFIG del juego y muestra la
   asignación actual del port (LP/LK/SP/SK, combinaciones y vibración).
 - La tabla de botones se escribe antes de abrir KEY SETTING; al salir se
-  sincroniza con el port y se guarda.
+  sincroniza con el port y se guarda. Dentro de KEY SETTING, izquierda/derecha
+  cambia la asignación. Si una combinación deja A, B, C o D sin botón, el port
+  vuelve a la tabla anterior al salir (para no quedar sin ataque).
 - **VISUALIZACIÓN** sigue en la fila COMMAND (11); arriba/abajo siguen
   funcionando para no quedar atrapado en esa fila.
 - La capa del port ya no se dibuja encima de KEY SETTING.
