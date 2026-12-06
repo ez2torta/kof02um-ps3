@@ -1,12 +1,12 @@
-# KOF 2002 UM — PS3 release (2026-12-06, r11)
+# KOF 2002 UM — PS3 release (2026-12-06, r12)
 
-Tag: `ps3-release-2026-12-06-r11`
-Nombre en el XMB: **KOF2002UM PS3 release (r11)**
+Tag: `ps3-release-2026-12-06-r12`
+Nombre en el XMB: **KOF2002UM PS3 release (r12)**
 Repo de distribución: `ez2torta/kof02um-ps3`
 
 ## Assets
 
-- `kof02um-ps3-1080-r11.pkg` — 27 MB
+- `kof02um-ps3-1080-r12.pkg` — 27 MB
   - TITLE_ID `KOF0J2108`, solo 1080p.
   - Incluye `USRDIR/kofj/imagen.kofimg`, `USRDIR/aviso.png`, icono, `PIC0`
     y wallpaper.
@@ -15,15 +15,15 @@ Repo de distribución: `ez2torta/kof02um-ps3`
 SHA256:
 
 ```text
-7c0e58d7e95872df00b5ef4ab8284eded3b0b4dd637e54c1eeff5d63ab6d717d  kof02um-ps3-1080-r11.pkg
+03b30c09d23deb5252244237bbff3b6000bcde79bddff7f91821027ebde15eb6  kof02um-ps3-1080-r12.pkg
 ```
 
 ## Novedades de esta revisión
 
-- **Vuelve el KEY SETTING del menú de práctica.** La fila original
-  HELP & OPTIONS / KEY SETTING ya abre el BUTTON CONFIG del juego. La
-  entrada **VISUALIZACIÓN** se movió a la fila COMMAND, que antes estaba
-  vacía, y se quitó el bloqueo que dejaba la fila sin efecto.
+- **Menú de práctica validado en el visor web.** Se recorre completo, sin
+  filas tapadas ni saltos. **KEY SETTING** abre el BUTTON CONFIG del juego y
+  muestra la asignación actual del port; al salir se sincroniza y se guarda.
+  **VISUALIZACIÓN** sigue en la fila COMMAND (11), con arriba/abajo libres.
 - **Splash trilingüe al inicio**, 20 segundos o Start, antes de cargar los
   datos; se acabó el tramo negro previo.
 - **Persistencia de BATTLE SETTING** en `salida/ajustes.bin`.
@@ -59,4 +59,4 @@ El release **no incluye `Data/`**. La carpeta va en
 ## Historial
 
 Las notas de cada revisión están en `RELEASE_R6.md`, `RELEASE_R7.md`,
-`RELEASE_R8.md`, `RELEASE_R9.md`, `RELEASE_R10.md` y `RELEASE_R11.md`.
+`RELEASE_R8.md`, `RELEASE_R9.md`, `RELEASE_R10.md` y `RELEASE_R12.md`.

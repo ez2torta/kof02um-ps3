@@ -15,15 +15,15 @@ código y el build están en el repo canónico
 - Una copia legal del juego en PC (la carpeta `Data/`).
 - **No se incluyen datos del juego**: los aporta cada usuario.
 
-## Instalación rápida (r11)
+## Instalación rápida (r12)
 
-1. Descargá `kof02um-ps3-1080-r11.pkg` del release.
+1. Descargá `kof02um-ps3-1080-r12.pkg` del release.
 2. Instalalo desde el XMB (`Install Package Files`).
 3. Armá `kofj/` con el builder (abajo).
 4. Copiá `kofj/` al disco interno o a un USB.
 5. Iniciá el juego.
 
-El PKG r11 es **solo 1080p**, pero la consola baja a 720/480 si no hay 1080.
+El PKG r12 es **solo 1080p**, pero la consola baja a 720/480 si no hay 1080.
 Incluye `USRDIR/kofj/imagen.kofimg`, icono, `PIC0` y wallpaper.
 
 ## Cómo armar los datos correctamente
@@ -76,7 +76,7 @@ windows\preparar_datos.bat
 Ese builder copia `imagen.kofimg` + `Data/` + `copiado.ok`, pero **no
 convierte audio**. Sirve si tu `Data` ya tiene los cuatro bancos XACT de
 2015. Si tu copia es la moderna (`voice.dat` + OGG), usá el builder web para
-generar el audio; si no, r11 no va a tener sonido.
+generar el audio; si no, r12 no va a tener sonido.
 
 Detalle: [`windows/LEEME-WINDOWS.md`](windows/LEEME-WINDOWS.md).
 
@@ -101,7 +101,7 @@ Requiere `ffmpeg`.
 
 ### Dónde va
 
-Disco interno (r11, TITLE_ID `KOF0J2108`):
+Disco interno (r12, TITLE_ID `KOF0J2108`):
 
 ```text
 /dev_hdd0/game/KOF0J2108/USRDIR/kofj/
@@ -117,32 +117,36 @@ No pongas `Data/` dentro de otra carpeta: tiene que ser `kofj/Data/...`.
 
 ## Audio y loops
 
-r11 usa **XACT** y respeta `bucle_inicio`/`bucle_largo` del `.xwb`. No tiene
+r12 usa **XACT** y respeta `bucle_inicio`/`bucle_largo` del `.xwb`. No tiene
 el camino moderno `voice.dat`/OGG de r5.
 
 - Si tu `Data` es de 2015 y ya trae los cuatro `.xwb/.xsb`, el builder solo
   los copia.
 - Si tu `Data` es moderna, el builder web genera los cuatro bancos PCM; sin
-  esos archivos r11 no tiene sonido.
+  esos archivos r12 no tiene sonido.
 - Los loops reales salen del XACT 2015. Los cues de win/menú cortos quedan
   sin loop.
 
 ## Release actual
 
-- Tag del repo principal: `ps3-release-2026-12-06-r11`.
-- Nombre en el XMB: `KOF2002UM PS3 release (r11)`.
-- Asset: `kof02um-ps3-1080-r11.pkg` (27 MB).
+- Tag del repo principal: `ps3-release-2026-12-06-r12`.
+- Nombre en el XMB: `KOF2002UM PS3 release (r12)`.
+- Asset: `kof02um-ps3-1080-r12.pkg` (27 MB).
 - SHA256:
   ```text
-  7c0e58d7e95872df00b5ef4ab8284eded3b0b4dd637e54c1eeff5d63ab6d717d  kof02um-ps3-1080-r11.pkg
+  03b30c09d23deb5252244237bbff3b6000bcde79bddff7f91821027ebde15eb6  kof02um-ps3-1080-r12.pkg
   ```
 - Notas: [`RELEASE_R6.md`](RELEASE_R6.md).
 
-### Cambios de r11
+### Cambios de r12
 
-- Menú de práctica: vuelve la fila original **KEY SETTING / HELP & OPTIONS**
-  (el BUTTON CONFIG del juego). **VISUALIZACIÓN** pasa a la fila COMMAND, que
-  antes estaba vacía, y se quitó el bloqueo que dejaba esa fila sin efecto.
+- Menú de práctica validado en el visor web: se recorre completo, sin filas
+  tapadas ni saltos.
+- **KEY SETTING** abre el BUTTON CONFIG del juego y muestra la asignación
+  actual del port (LP/LK/SP/SK y combinaciones); al salir se sincroniza y se
+  guarda.
+- **VISUALIZACIÓN** sigue en la fila COMMAND (11), con arriba/abajo libres.
+- La capa del port ya no se dibuja encima de KEY SETTING.
 - Splash trilingüe al inicio, **20 segundos o Start**, antes de cargar datos.
 - Persistencia de BATTLE SETTING en `salida/ajustes.bin`.
 - En la pantalla BOTONES de la pausa, RESTAURAR/VOLVER aceptan A/B/C/D.
@@ -154,7 +158,7 @@ el camino moderno `voice.dat`/OGG de r5.
 ## Por qué no hay un PKG único con datos
 
 El `pkg` de psl1ght v0.6 hace *segfault* al empaquetar 1.2–1.5 GB. Por eso el
-reparto es **PKG del ejecutable + `Data/` externo**. El PKG r11 ya incluye
+reparto es **PKG del ejecutable + `Data/` externo**. El PKG r12 ya incluye
 `USRDIR/kofj/imagen.kofimg`; solo falta tu `Data/` y el audio.
 
 ## Compatibilidad de `imagen.kofimg`
